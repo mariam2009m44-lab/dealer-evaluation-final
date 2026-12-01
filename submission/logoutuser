@@ -1,0 +1,17 @@
+# Task 6 — cURL Logout Request and Response
+
+The logout endpoint uses POST and clears the Django session associated with the supplied session cookie.
+
+Example command (replace SESSION_COOKIE with the sessionid cookie obtained after a successful login):
+
+```bash
+curl -i -X POST http://127.0.0.1:8000/api/logout/ -H "Cookie: sessionid=SESSION_COOKIE"
+```
+
+Expected response body (example):
+
+```json
+{"message":"Logout successful"}
+```
+
+This is an example response, not captured terminal output. The endpoint returns HTTP 405 for non-POST requests.
