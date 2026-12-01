@@ -1,0 +1,15 @@
+Task 16 — Analysisreview
+
+cURL command:
+curl -i -X POST http://127.0.0.1:8000/api/analyze/ -H "Content-Type: application/json" -d '{"review":"Fantastic Services"}'
+
+Example expected response (not live terminal output):
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "sentiment": "positive",
+  "score": 1
+}
+
+The analyzer's positive-word list includes "fantastic", so this text is classified as positive.
