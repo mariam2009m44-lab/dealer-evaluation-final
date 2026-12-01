@@ -1,0 +1,9 @@
+Task 24 — DeploymentURL
+
+Local Django application URL (for use while the Django server is running):
+http://127.0.0.1:8000/
+
+Project repository:
+https://github.com/mariam2009m44-lab/dealer-evaluation-final
+
+Note: This Django application is not currently deployed to a public hosting service. The local URL is not accessible to evaluators from their own computers. A public deployment URL must be created before this requirement can be fully satisfied.
