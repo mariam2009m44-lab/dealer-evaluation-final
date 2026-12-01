@@ -1,0 +1,23 @@
+# Task 9 — Get All Dealers with cURL
+
+## Request
+
+```bash
+curl -i http://127.0.0.1:8000/api/fetchDealers/
+```
+
+## Example response body
+
+```json
+{
+  "dealers": [
+    {"id":1,"name":"Kansas City Motors","city":"Kansas City","state":"Kansas","address":"1200 Main Street","phone":"555-0101"},
+    {"id":2,"name":"Sunrise Auto Center","city":"Wichita","state":"Kansas","address":"44 Central Avenue","phone":"555-0102"},
+    {"id":3,"name":"Metro Auto Group","city":"Chicago","state":"Illinois","address":"85 Lake Street","phone":"555-0103"},
+    {"id":4,"name":"Desert Drive Autos","city":"Phoenix","state":"Arizona","address":"19 Camelback Road","phone":"555-0104"},
+    {"id":5,"name":"Coastal Car Sales","city":"Tampa","state":"Florida","address":"260 Bay Street","phone":"555-0105"}
+  ]
+}
+```
+
+This example response reflects the current seeded dealer list in the repository; it is not captured from a running server.
