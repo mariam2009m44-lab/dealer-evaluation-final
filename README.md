@@ -47,3 +47,8 @@ Vite runs at http://localhost:5173
 
 ## Notes
 Sample dealer and review data is included for demonstration. Before submission, run the project locally, verify all required routes and authentication, capture your own screenshots, and use a real deployment URL only after deploying.
+
+
+## Required submission pages
+- About page: [server/frontend/static/About.html](server/frontend/static/About.html)
+- About page stylesheet: [server/frontend/static/styles.css](server/frontend/static/styles.css)
