@@ -80,3 +80,22 @@ def api_analyze(request):
     score = len(words & positive) - len(words & negative)
     sentiment = "positive" if score > 0 else "negative" if score < 0 else "neutral"
     return JsonResponse({"sentiment":sentiment,"score":score})
+
+
+@csrf_exempt
+def api_login(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "POST JSON with username and password"}, status=405)
+    try:
+        payload = json.loads(request.body or "{}")
+    except ValueError:
+        return JsonResponse({"error": "Invalid JSON"}, status=400)
+    username = str(payload.get("username", "")).strip()
+    password = str(payload.get("password", ""))
+    if not username or not password:
+        return JsonResponse({"error": "Username and password are required"}, status=400)
+    user = authenticate(request, username=username, password=password)
+    if user is None:
+        return JsonResponse({"error": "Invalid credentials"}, status=401)
+    login(request, user)
+    return JsonResponse({"message": "Login successful", "username": user.username})
