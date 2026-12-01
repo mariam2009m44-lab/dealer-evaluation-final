@@ -1,0 +1,34 @@
+# Task 11 — Get Dealers in Kansas with cURL
+
+## Request
+
+```bash
+curl -i http://127.0.0.1:8000/api/fetchDealers/Kansas/
+```
+
+## Example response body
+
+```json
+{
+  "dealers": [
+    {
+      "id": 1,
+      "name": "Kansas City Motors",
+      "city": "Kansas City",
+      "state": "Kansas",
+      "address": "1200 Main Street",
+      "phone": "555-0101"
+    },
+    {
+      "id": 2,
+      "name": "Sunrise Auto Center",
+      "city": "Wichita",
+      "state": "Kansas",
+      "address": "44 Central Avenue",
+      "phone": "555-0102"
+    }
+  ]
+}
+```
+
+This example is based on the current seeded data in the repository; it is not captured from a running server.
