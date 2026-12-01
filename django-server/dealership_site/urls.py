@@ -18,5 +18,5 @@ urlpatterns = [
     path("api/fetchDealer/<int:dealer_id>/", views.api_dealer),
     path("api/fetchReviews/dealer/<int:dealer_id>/", views.api_reviews),
     path("api/carmakes/", views.api_carmakes),
-    path("api/analyze/", views.api_analyze),
+    path("api/analyze/", views.api_analyze),\n    path("api/login/", views.api_login),
 ]
