@@ -1,0 +1,38 @@
+# Task 8 — Get Dealer Reviews with cURL
+
+The Django API endpoint returns reviews for a dealer ID. The endpoint is available at `/api/fetchReviews/dealer/<dealer_id>/`.
+
+## Request (example dealer ID 1)
+
+```bash
+curl -i http://127.0.0.1:8000/api/fetchReviews/dealer/1/
+```
+
+## Example response body
+
+```json
+{
+  "reviews": [
+    {
+      "id": 1,
+      "dealer_id": 1,
+      "name": "Alex",
+      "car_make": "Toyota",
+      "purchase_date": "2024-05-10",
+      "review": "Friendly team and clear pricing. The car was in great condition.",
+      "rating": 5
+    },
+    {
+      "id": 2,
+      "dealer_id": 1,
+      "name": "Jordan",
+      "car_make": "Honda",
+      "purchase_date": "2024-02-18",
+      "review": "Helpful staff and a smooth purchase.",
+      "rating": 4
+    }
+  ]
+}
+```
+
+Change the dealer ID in the URL to retrieve reviews for a different dealer. This response is an example based on the project's seeded review data; it has not been captured from a running server.
