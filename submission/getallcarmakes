@@ -1,0 +1,28 @@
+Task 14 & 15 — getallcarmakes
+
+cURL command:
+curl -i http://127.0.0.1:8000/api/carmakes/
+
+Example response (expected from the project's seeded data; not captured from a live terminal):
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "car_makes": [
+    "Acura",
+    "Audi",
+    "BMW",
+    "Chevrolet",
+    "Ford",
+    "Honda",
+    "Hyundai",
+    "Kia",
+    "Mercedes-Benz",
+    "Nissan",
+    "Subaru",
+    "Toyota",
+    "Volkswagen"
+  ]
+}
+
+Note: The current endpoint returns car makes (brands), not model names. This sample is illustrative and has not been run against a live server.
