@@ -99,3 +99,11 @@ def api_login(request):
         return JsonResponse({"error": "Invalid credentials"}, status=401)
     login(request, user)
     return JsonResponse({"message": "Login successful", "username": user.username})
+
+
+@csrf_exempt
+def api_logout(request):
+    if request.method != "POST":
+        return JsonResponse({"error": "POST to log out"}, status=405)
+    logout(request)
+    return JsonResponse({"message": "Logout successful"})
