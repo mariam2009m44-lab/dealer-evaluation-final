@@ -15,6 +15,7 @@ jobs:
       - run: pip install -r django-server/requirements.txt
       - run: python django-server/manage.py check
       - run: python django-server/manage.py migrate --noinput
+      - run: python django-server/manage.py test
   express-tests:
     runs-on: ubuntu-latest
     steps:
