@@ -75,7 +75,7 @@ def api_analyze(request):
     try: text = json.loads(request.body or "{}").get("review","")
     except ValueError: return JsonResponse({"error":"Invalid JSON"}, status=400)
     words = set(text.lower().split())
-    positive = {"great","good","friendly","helpful","smooth","excellent","clear","professional"}
+    positive = {"great","good","friendly","helpful","smooth","excellent","clear","professional","fantastic"}
     negative = {"bad","poor","rude","terrible","slow","problem","unhelpful"}
     score = len(words & positive) - len(words & negative)
     sentiment = "positive" if score > 0 else "negative" if score < 0 else "neutral"
