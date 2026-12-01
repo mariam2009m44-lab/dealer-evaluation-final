@@ -1,0 +1,20 @@
+Task 23 — GitHub Actions CI/CD workflow output
+
+Verified GitHub Actions run:
+https://github.com/mariam2009m44-lab/dealer-evaluation-final/actions/runs/46722097588
+
+Workflow: Project CI
+Branch: main
+Overall result: FAILURE
+
+Job results:
+- express-tests: SUCCESS
+  - npm install and npm test completed successfully.
+- frontend-build: SUCCESS
+  - npm install and npm run build completed successfully.
+- django-check: FAILURE
+  - pip install -r django-server/requirements.txt: SUCCESS
+  - python django-server/manage.py check: FAILURE
+  - migrate and test steps were skipped because the check step failed.
+
+This is an accurate summary of the actual GitHub Actions run, not fabricated terminal output. Open the Actions run link for the detailed logs and exact failure message.
