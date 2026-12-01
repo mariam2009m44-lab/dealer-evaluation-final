@@ -1,0 +1,21 @@
+# Task 5 — cURL Login Request and Response
+
+Run the Django server from the django-server directory:
+
+```bash
+python manage.py runserver
+```
+
+Use an account that was registered in this Django project. Replace USERNAME and PASSWORD with that account's credentials:
+
+```bash
+curl -i -X POST http://127.0.0.1:8000/api/login/ -H "Content-Type: application/json" -d '{"username":"USERNAME","password":"PASSWORD"}'
+```
+
+Expected successful response body (example only; run the command to obtain the actual response):
+
+```json
+{"message":"Login successful","username":"USERNAME"}
+```
+
+The endpoint returns HTTP 401 with an error JSON if credentials are invalid, and HTTP 400 if fields are missing or the JSON is malformed.
