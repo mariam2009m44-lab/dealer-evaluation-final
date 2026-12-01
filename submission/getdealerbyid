@@ -1,0 +1,24 @@
+# Task 10 — Get Dealer by ID with cURL
+
+## Request
+
+```bash
+curl -i http://127.0.0.1:8000/api/fetchDealer/1/
+```
+
+## Example response body
+
+```json
+{
+  "dealer": {
+    "id": 1,
+    "name": "Kansas City Motors",
+    "city": "Kansas City",
+    "state": "Kansas",
+    "address": "1200 Main Street",
+    "phone": "555-0101"
+  }
+}
+```
+
+This is an example based on the repository's current seeded dealer data, not a response captured from a running server.
