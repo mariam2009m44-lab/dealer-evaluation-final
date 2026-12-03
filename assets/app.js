@@ -37,6 +37,7 @@ function allReviews(dealerId) {
     .concat(storedReviews().filter(r => r.dealer_id === dealerId));
 }
 function isMine(r) { return storedReviews().some(m => m.id === r.id && m.dealer_id === r.dealer_id); }
+function dealerName(id) { const d = DEALERS.find(x => x.id === id); return d ? d.name : ""; }
 
 const STATES = [...new Set(DEALERS.map(d => d.state))];
 let activeState = "";
@@ -76,21 +77,22 @@ function renderCards() {
     (!q || d.name.toLowerCase().includes(q) || d.city.toLowerCase().includes(q))
   );
   $("#empty").hidden = list.length > 0;
-  list.forEach(d => {
+  list.forEach((d, i) => {
     const avg = avgRating(d.id);
     const count = allReviews(d.id).length;
     const card = document.createElement("article");
     card.className = "card reveal";
+    card.style.transitionDelay = Math.min(i * 70, 350) + "ms";
     card.innerHTML = `
       <div class="card-media">
         <img src="${d.img}" alt="Showroom of ${d.name}" loading="lazy">
         <span class="state-tag">${d.state}</span>
+        <span class="rating-pill"><span class="stars">${avg ? stars(avg) : "☆☆☆☆☆"}</span>${avg ? avg.toFixed(1) : "New"}</span>
       </div>
       <div class="card-body">
         <h3>${d.name}</h3>
-        <p class="card-meta">${d.city} · ${d.address}<br>☎ ${d.phone}</p>
-        <p class="stars">${avg ? stars(avg) : "☆☆☆☆☆"}<small>${count ? count + (count === 1 ? " review" : " reviews") : "No reviews yet"}</small></p>
-        <button class="btn btn-primary" data-dealer="${d.id}">Details &amp; reviews</button>
+        <p class="card-meta">${d.city} · ${d.address}<br>☎ ${d.phone} · ${count ? count + (count === 1 ? " review" : " reviews") : "No reviews yet"}</p>
+        <button class="card-link" data-dealer="${d.id}">Details &amp; reviews <span class="arrow">→</span></button>
       </div>`;
     card.querySelector("[data-dealer]").addEventListener("click", () => openModal(d.id));
     box.appendChild(card);
@@ -102,6 +104,48 @@ function renderMakes() {
   const track = $("#makes-track");
   const items = MAKES.map(m => `<span>${m}</span>`).join("");
   track.innerHTML = items + items; /* duplicated for the seamless loop */
+}
+
+/* Latest reviews section: newest first, seed + the visitor's own. */
+function renderReviewCards() {
+  const box = $("#review-cards");
+  if (!box) return;
+  const rs = SEED_REVIEWS.concat(storedReviews())
+    .slice()
+    .sort((a, b) => String(b.purchase_date).localeCompare(String(a.purchase_date)));
+  box.innerHTML = "";
+  rs.forEach((r, i) => {
+    const s = sentiment(r.review);
+    const el = document.createElement("article");
+    el.className = "review-card reveal";
+    el.style.transitionDelay = Math.min(i * 80, 320) + "ms";
+    el.innerHTML = `
+      <blockquote>${escapeHtml(r.review)}</blockquote>
+      <span class="stars">${stars(r.rating || 0)}</span>
+      <div class="review-foot">
+        <div class="review-who">
+          <strong>${escapeHtml(r.name)}${isMine(r) ? ' <span class="you-badge">You</span>' : ""}</strong>
+          <span>${escapeHtml(r.car_make)} · ${formatDate(r.purchase_date)} · ${dealerName(r.dealer_id)}</span>
+        </div>
+        <span class="sentiment ${s}">${s}</span>
+      </div>`;
+    box.appendChild(el);
+  });
+}
+
+/* Animated counters in the stats strip. */
+function countUp(el) {
+  const target = Number(el.dataset.count || 0);
+  const suffix = el.dataset.suffix || "";
+  const dur = 1100;
+  const t0 = performance.now();
+  function tick(t) {
+    const p = Math.min((t - t0) / dur, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 }
 
 /* Modal */
@@ -185,6 +229,7 @@ $("#review-form").addEventListener("submit", e => {
   localStorage.setItem(LS_KEY, JSON.stringify(mine));
   renderModalReviews();
   renderCards();
+  renderReviewCards();
   e.target.reset();
   err.hidden = true;
   $("#modal-reviews").lastElementChild?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -195,12 +240,21 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#modal
 
 $("#search").addEventListener("input", e => { query = e.target.value; renderCards(); });
 
-/* Reveal-on-scroll */
+/* Reveal-on-scroll + counters */
 let observer;
 function observeReveals() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll("[data-count]").forEach(el => { el.textContent = el.dataset.count + (el.dataset.suffix || ""); });
+    return;
+  }
   observer = observer || new IntersectionObserver(entries => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); observer.unobserve(en.target); } });
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(countUp);
+      if (en.target.dataset && en.target.dataset.count) countUp(en.target);
+      observer.unobserve(en.target);
+    });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal:not(.in)").forEach(el => observer.observe(el));
 }
@@ -208,3 +262,5 @@ function observeReveals() {
 renderChips();
 renderCards();
 renderMakes();
+renderReviewCards();
+observeReveals();

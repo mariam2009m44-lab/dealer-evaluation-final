@@ -7,8 +7,8 @@
 <meta name="description" content="Explore dealerships, read real customer reviews and share your own car-buying experience.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 
@@ -16,28 +16,31 @@
   <a class="brand" href="#top">Dealer<span>Review</span>Hub</a>
   <nav>
     <a href="#dealers">Dealers</a>
+    <a href="#reviews">Reviews</a>
     <a href="#makes">Car makes</a>
     <a href="#about">About</a>
-    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <section class="hero">
   <div class="hero-bg" role="img" aria-label="Sports car in a dealership showroom"></div>
   <div class="hero-inner">
-    <p class="eyebrow">Customer-powered auto discovery</p>
-    <h1>Find your next car.<br><em>Choose with confidence.</em></h1>
-    <p class="lede">Explore dealerships and honest customer feedback in one place, then share your own experience to help the next buyer.</p>
-    <div class="hero-cta">
+    <p class="eyebrow anim-1">Customer-powered auto discovery</p>
+    <h1 class="anim-2">Find your next car.<br><em>Choose with confidence.</em></h1>
+    <p class="lede anim-3">Explore dealerships and honest customer feedback in one place, then share your own experience to help the next buyer.</p>
+    <div class="hero-cta anim-4">
       <a class="btn btn-light" href="#dealers">Explore dealerships</a>
-      <a class="btn btn-ghost" href="#about">How it works</a>
+      <a class="btn btn-ghost" href="#reviews">Read the reviews</a>
     </div>
-    <dl class="hero-stats">
-      <div><dt id="stat-dealers">5</dt><dd>Partner dealerships</dd></div>
-      <div><dt id="stat-states">4</dt><dd>States covered</dd></div>
-      <div><dt id="stat-makes">13</dt><dd>Car makes reviewed</dd></div>
-    </dl>
   </div>
+  <div class="hero-scroll" aria-hidden="true"><span></span></div>
+</section>
+
+<section class="stats" aria-label="Marketplace at a glance">
+  <div class="stat reveal"><strong data-count="5">5</strong><span>Partner dealerships</span></div>
+  <div class="stat reveal"><strong data-count="4">4</strong><span>States covered</span></div>
+  <div class="stat reveal"><strong data-count="13">13</strong><span>Car makes reviewed</span></div>
+  <div class="stat reveal"><strong data-count="100" data-suffix="%">100%</strong><span>Sentiment-checked reviews</span></div>
 </section>
 
 <section class="makes" id="makes" aria-label="Car makes covered by reviews">
@@ -46,46 +49,70 @@
 
 <main>
   <section id="dealers" class="directory">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div>
         <p class="eyebrow">Directory</p>
         <h2>Featured dealerships</h2>
       </div>
-      <div class="directory-tools">
-        <input type="search" id="search" placeholder="Search by name or city…" aria-label="Search dealerships">
-        <div class="chips" id="state-chips" role="group" aria-label="Filter by state"></div>
-      </div>
+      <p class="section-sub">Hand-picked showrooms across four states, rated by the people who bought there.</p>
+    </div>
+    <div class="directory-tools reveal">
+      <input type="search" id="search" placeholder="Search by name or city…" aria-label="Search dealerships">
+      <div class="chips" id="state-chips" role="group" aria-label="Filter by state"></div>
     </div>
     <div class="cards" id="cards"></div>
     <p class="empty" id="empty" hidden>No dealerships match your search.</p>
   </section>
 
-  <section id="about" class="about">
-    <div class="about-card">
-      <p class="eyebrow">About the project</p>
-      <h2>Reviews that help buyers decide</h2>
-      <p>Dealer Review Hub helps visitors discover dealerships and read real customer experiences. Registered members can submit reviews with vehicle details and purchase date, and every review is screened by an automatic sentiment check so readers can see the tone at a glance.</p>
-      <ul class="about-list">
-        <li><strong>Browse</strong> dealerships by state and see ratings from verified customer reviews.</li>
-        <li><strong>Read</strong> detailed feedback with car make and purchase date for context.</li>
-        <li><strong>Share</strong> your own experience — sentiment is analyzed instantly.</li>
-      </ul>
+  <section id="reviews" class="reviews-section">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Community voices</p>
+        <h2>Latest customer reviews</h2>
+      </div>
+      <p class="section-sub">Every review is screened by an automatic sentiment check, so the tone is clear at a glance.</p>
+    </div>
+    <div class="review-cards" id="review-cards"></div>
+  </section>
+
+  <section class="banner reveal">
+    <div class="banner-bg" role="img" aria-label="Classic muscle car at an auto show"></div>
+    <div class="banner-inner">
+      <p class="eyebrow">Your story matters</p>
+      <h2>Your experience shapes<br>the next purchase.</h2>
+      <p>Every confident purchase starts with someone's story. Open a dealership and share yours in under a minute.</p>
+      <a class="btn btn-light" href="#dealers">Write a review</a>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-    <div>
-      <p class="eyebrow">Contact</p>
-      <h2>Questions about the project?</h2>
-      <p>This site is the live front end of a full-stack course project. The source code, API and documentation live in the project repository.</p>
+  <section id="about" class="about">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="eyebrow">About the project</p>
+        <h2>Reviews that help buyers decide</h2>
+        <p>Dealer Review Hub helps visitors discover dealerships and read real customer experiences. Members submit reviews with vehicle details and purchase date, and each one is screened by an automatic sentiment check so readers can see the tone at a glance.</p>
+        <ul class="about-list">
+          <li><strong>Browse</strong> dealerships by state and see ratings from customer reviews.</li>
+          <li><strong>Read</strong> detailed feedback with car make and purchase date for context.</li>
+          <li><strong>Share</strong> your own experience — sentiment is analyzed instantly.</li>
+        </ul>
+      </div>
+      <div class="about-media reveal">
+        <img src="assets/img/dealer5.jpg" alt="Electric SUV on display" loading="lazy">
+      </div>
     </div>
-    <a class="btn btn-light" href="https://github.com/mariam2009m44-lab/dealer-evaluation-final" rel="noopener">View the repository</a>
+  </section>
+
+  <section id="contact" class="final-cta reveal">
+    <p class="eyebrow">Get started</p>
+    <h2>Ready to choose<br>with confidence?</h2>
+    <a class="btn btn-primary btn-lg" href="#dealers">Browse the directory</a>
   </section>
 </main>
 
 <footer>
   <p>Dealer Review Hub · Full-stack course demonstration</p>
-  <p class="fine">Dealership and review content on this page is sample data for demonstration. Photos: Wikimedia Commons contributors, credited in the repository.</p>
+  <p class="fine">Dealership and review content on this page is sample data for demonstration. Photos: Wikimedia Commons contributors (CC BY-SA).</p>
 </footer>
 
 <div class="modal" id="modal" hidden>
@@ -124,6 +151,6 @@
   </div>
 </div>
 
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>
