@@ -129,7 +129,9 @@ footer p{margin:4px 0}
 .reveal.in{opacity:1;transform:none}
 
 @media (max-width:720px){
-  .site-header{padding:14px 5%}
+  .site-header{padding:13px 5%;flex-direction:column;align-items:flex-start;gap:9px}
+  .site-header nav{gap:16px}
+  .site-header nav a{font-size:14px}
   .hero-inner{padding:64px 5% 52px}
   .hero-stats{gap:22px;padding:18px 20px}
   .directory-tools{align-items:stretch}
