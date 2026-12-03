@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dealer Review Hub — Find a dealer you can trust</title>
+<meta name="description" content="Explore dealerships, read real customer reviews and share your own car-buying experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <a class="brand" href="#top">Dealer<span>Review</span>Hub</a>
+  <nav>
+    <a href="#dealers">Dealers</a>
+    <a href="#makes">Car makes</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" role="img" aria-label="Sports car in a dealership showroom"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Customer-powered auto discovery</p>
+    <h1>Find your next car.<br><em>Choose with confidence.</em></h1>
+    <p class="lede">Explore dealerships and honest customer feedback in one place, then share your own experience to help the next buyer.</p>
+    <div class="hero-cta">
+      <a class="btn btn-light" href="#dealers">Explore dealerships</a>
+      <a class="btn btn-ghost" href="#about">How it works</a>
+    </div>
+    <dl class="hero-stats">
+      <div><dt id="stat-dealers">5</dt><dd>Partner dealerships</dd></div>
+      <div><dt id="stat-states">4</dt><dd>States covered</dd></div>
+      <div><dt id="stat-makes">13</dt><dd>Car makes reviewed</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="makes" id="makes" aria-label="Car makes covered by reviews">
+  <div class="makes-track" id="makes-track"></div>
+</section>
+
+<main>
+  <section id="dealers" class="directory">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Directory</p>
+        <h2>Featured dealerships</h2>
+      </div>
+      <div class="directory-tools">
+        <input type="search" id="search" placeholder="Search by name or city…" aria-label="Search dealerships">
+        <div class="chips" id="state-chips" role="group" aria-label="Filter by state"></div>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <p class="empty" id="empty" hidden>No dealerships match your search.</p>
+  </section>
+
+  <section id="about" class="about">
+    <div class="about-card">
+      <p class="eyebrow">About the project</p>
+      <h2>Reviews that help buyers decide</h2>
+      <p>Dealer Review Hub helps visitors discover dealerships and read real customer experiences. Registered members can submit reviews with vehicle details and purchase date, and every review is screened by an automatic sentiment check so readers can see the tone at a glance.</p>
+      <ul class="about-list">
+        <li><strong>Browse</strong> dealerships by state and see ratings from verified customer reviews.</li>
+        <li><strong>Read</strong> detailed feedback with car make and purchase date for context.</li>
+        <li><strong>Share</strong> your own experience — sentiment is analyzed instantly.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Questions about the project?</h2>
+      <p>This site is the live front end of a full-stack course project. The source code, API and documentation live in the project repository.</p>
+    </div>
+    <a class="btn btn-light" href="https://github.com/mariam2009m44-lab/dealer-evaluation-final" rel="noopener">View the repository</a>
+  </section>
+</main>
+
+<footer>
+  <p>Dealer Review Hub · Full-stack course demonstration</p>
+  <p class="fine">Dealership and review content on this page is sample data for demonstration. Photos: Wikimedia Commons contributors, credited in the repository.</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div class="modal-media"><img id="modal-img" alt=""></div>
+    <div class="modal-body">
+      <p class="state-tag" id="modal-state"></p>
+      <h3 id="modal-title"></h3>
+      <p class="modal-meta" id="modal-meta"></p>
+      <div class="modal-rating" id="modal-rating"></div>
+      <h4>Customer reviews</h4>
+      <div class="reviews" id="modal-reviews"></div>
+      <h4>Write a review</h4>
+      <form id="review-form" novalidate>
+        <div class="form-row">
+          <label>Your name<input name="name" required maxlength="40" placeholder="e.g. Alex"></label>
+          <label>Car make<select name="car_make" required id="make-select"></select></label>
+        </div>
+        <div class="form-row">
+          <label>Purchase date<input type="date" name="purchase_date" required></label>
+          <label>Rating<select name="rating" required>
+            <option value="5">★★★★★ — Excellent</option>
+            <option value="4">★★★★ — Good</option>
+            <option value="3">★★★ — Average</option>
+            <option value="2">★★ — Poor</option>
+            <option value="1">★ — Bad</option>
+          </select></label>
+        </div>
+        <label>Your review<textarea name="review" rows="3" required maxlength="500" placeholder="How was the team, the pricing, the handover?"></textarea></label>
+        <p class="form-error" id="form-error" hidden></p>
+        <button class="btn btn-primary" type="submit">Submit review</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
